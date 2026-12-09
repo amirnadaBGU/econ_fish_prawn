@@ -1,0 +1,65 @@
+# Feeding experiment settings. Change values HERE, not in the code.
+# Every run copies this file into its folder (config_used.yaml), so each result
+# shows exactly which settings it ran with.
+#
+# Values marked ASSUMED are guesses until checked with whoever wired the feeder.
+
+feeder:
+  # How the Pi drives the motors (ASSUMED: servo):
+  #   servo = RC-style pulse signal, the same signal the RC receiver used to send.
+  #           Use this if the feeder cables came off the RC receiver.
+  #   onoff = a plain on/off pin (if the motors are switched by a relay / MOSFET board).
+  control: servo
+
+  # Seconds of "stopped" signal sent at start-up. Many motor controllers (ESCs) need
+  # this to arm before they react. 0 = skip.
+  arm_s: 3
+
+  auger:                # the screw that pushes the food out
+    # GPIO number (BCM numbering), NOT the physical pin number.
+    # GPIO18 = physical pin 12.  Ground = physical pin 6.  (ASSUMED)
+    gpio: 18
+    stop_us: 1000       # servo: pulse width (microseconds) that means STOP      (ASSUMED)
+    run_us: 2000        # servo: pulse width that means RUN                       (ASSUMED)
+                        # (some controllers stop at 1500 and run at 2000 - test with feeder-test)
+
+  spinner:              # the motor that throws the food
+    enabled: true       # false = the spinner is not controlled by the Pi
+    gpio: 13            # GPIO13 = physical pin 33                                (ASSUMED)
+    stop_us: 1000       # (ASSUMED)
+    run_us: 2000        # (ASSUMED)
+    start_before_s: 1.0 # start the spinner this long before the auger
+    stop_after_s: 2.0   # keep it spinning this long after the auger stops
+
+  # Safety: the auger never runs longer than this in one feeding, whatever the rule says.
+  max_auger_s: 15
+
+decision:
+  # The prawn count used for the decision = the MEDIAN count over the last window_s
+  # seconds (a single frame is too noisy).
+  window_s: 10
+
+  # Prawn count -> seconds the auger runs. The highest level the count reaches is used.
+  # Below the lowest level: no feeding.  (Levels 1/3/5 from Yael; seconds ASSUMED.)
+  levels:
+    1: 2.0
+    3: 4.0
+    5: 6.0
+
+  # After a feeding ends, wait this long before the next decision.
+  cooldown_s: 60
+
+  # Feedings allowed in one trial. 1 = one clear decision per trial. 0 = no limit.
+  max_feedings_per_session: 1
+
+session:
+  seconds: 90           # length of one trial / detection check (q stops earlier)
+  countdown_s: 5        # countdown before a camera run starts (time to place the prawns)
+  print_every_s: 2      # how often a status line is printed in the terminal
+  live_view_port: 8080  # watch the video in a browser: http://<pi-address>:8080 (0 = off)
+
+camera:
+  source: See3CAM       # camera name or number; a video file also works (for testing)
+  mode: 720p            # 720p is faster on the Raspberry Pi; 1080p for more detail
+  conf: 0.25            # detection confidence threshold (lower = finds more, more false hits)
+  imgsz: 640
