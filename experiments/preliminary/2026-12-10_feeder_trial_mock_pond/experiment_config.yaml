@@ -40,7 +40,7 @@ decision:
   window_s: 10
 
   # Prawn count -> seconds the auger runs. The highest level the count reaches is used.
-  # Below the lowest level: no feeding.  (Levels 1/3/5 from Yael; seconds ASSUMED.)
+  # Below the lowest level: no feeding.  (Levels 1/3/5 agreed; seconds ASSUMED.)
   levels:
     1: 2.0
     3: 4.0

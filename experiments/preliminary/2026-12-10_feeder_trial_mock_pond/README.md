@@ -21,7 +21,7 @@ camera ──> prawn model ──> count per frame ──> median over the last 
 - **One feeding per trial** by default, then it keeps recording until the trial ends.
 - The auger **never runs longer than 15 s** (safety cap), and all motors are stopped on
   exit, on errors and on Ctrl+C.
-- Camera, model and recording are Nadav's `live_prawn_detect.py` (repository root); this
+- Camera, model and recording are `live_prawn_detect.py` (repository root); this
   folder only adds the feeder and the rule.
 
 ## Files
@@ -45,7 +45,7 @@ camera ──> prawn model ──> count per frame ──> median over the last 
 | Ground wire on a ground pin (e.g. physical pin 6) | – | wiring |
 | STOP = 1000 µs, RUN = 2000 µs | | `stop_us` / `run_us` |
 | The Pi controls the spinner (not automatic) | `spinner.enabled: true` | `false` if it runs by itself |
-| Seconds per level: 1 → 2 s, 3 → 4 s, 5 → 6 s | | `decision.levels` (Yael decides) |
+| Seconds per level: 1 → 2 s, 3 → 4 s, 5 → 6 s | | `decision.levels` (set by the research team) |
 
 **GPIO number ≠ physical pin number.** The config uses GPIO numbers. Never connect a red
 (power) wire from the feeder to the Pi.
